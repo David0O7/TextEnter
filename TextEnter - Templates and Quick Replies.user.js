@@ -1,10 +1,14 @@
 // ==UserScript==
 // @name         TextEnter - Templates and Quick Replies
 // @namespace    https://textenter.local/
-// @version      0.6
+// @version      0.6.1
 // @description  Message templates, tags, // menu, custom variables, tagged people profiles, backups, and isolated settings workspace
 // @author       TextEnter Studio
 // @license      MIT
+// @homepageURL  https://github.com/David0O7/TextEnter
+// @supportURL   https://github.com/David0O7/TextEnter/issues
+// @updateURL    https://raw.githubusercontent.com/David0O7/TextEnter/main/TextEnter%20-%20Templates%20and%20Quick%20Replies.user.js
+// @downloadURL  https://raw.githubusercontent.com/David0O7/TextEnter/main/TextEnter%20-%20Templates%20and%20Quick%20Replies.user.js
 // @match        *://*/*
 // @match        https://david0o7.github.io/TextEnter/settings.html*
 // @include      about:blank*
