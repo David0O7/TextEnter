@@ -197,6 +197,30 @@ export function subscribeConfigChanges(onChange) {
   }
 }
 
+export function subscribeUserConfigChanges(getConfig, setConfig) {
+  const keys = [
+    ["general.triggerPrefix", (cfg, v) => { const s = String(v || "/").trim(); if (s) cfg.triggerPrefix = s; }],
+    ["general.typingDelay", (cfg, v) => { cfg.typingDelay = Math.max(0, Number(v) || 0); }],
+    ["general.hotkeyMenu", (cfg, v) => { cfg.hotkeyMenu = String(v || "").trim().toLowerCase(); }],
+    ["general.hotkeySettings", (cfg, v) => { cfg.hotkeySettings = String(v || "").trim().toLowerCase(); }],
+  ];
+  try {
+    if (typeof GM_addValueChangeListener === "function") {
+      keys.forEach(([key, apply]) => {
+        GM_addValueChangeListener(key, (_name, _oldVal, newVal) => {
+          const next = normalize(JSON.parse(JSON.stringify(getConfig())));
+          apply(next, newVal);
+          setConfig(next);
+          saveConfig(next);
+          debugLog("subscribeUserConfigChanges:", key, "->", newVal);
+        });
+      });
+    }
+  } catch (error) {
+    debugLog("subscribeUserConfigChanges: failed", error);
+  }
+}
+
 export function readBackupIndex() {
   try {
     const raw = safeGet(BACKUP_INDEX_KEY, "[]");

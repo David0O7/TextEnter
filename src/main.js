@@ -5,6 +5,7 @@ import {
   importConfigPrompt,
   loadConfig,
   subscribeConfigChanges,
+  subscribeUserConfigChanges,
 } from "./core/storage.js";
 import { startRuntime } from "./runtime/index.js";
 import { renderSettingsPage } from "./ui/settings/index.js";
@@ -30,6 +31,7 @@ if (!window.__textEnterLoaded) {
 
   hydrateConfigAsync(getConfig, setConfig);
   subscribeConfigChanges(setConfig);
+  subscribeUserConfigChanges(getConfig, setConfig);
 
   if (isSettingsMode()) {
     renderSettingsPage(getConfig, setConfig);
